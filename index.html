@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i'm sorry 🥺</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #fff0f5;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* floating emojis bg */
+  .floaties {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .floatie {
+    position: absolute;
+    font-size: 1.6rem;
+    animation: floatUp linear infinite;
+    opacity: 0.35;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.35; }
+    90%  { opacity: 0.35; }
+    100% { transform: translateY(-10vh) rotate(25deg); opacity: 0; }
+  }
+
+  /* card */
+  .card {
+    position: relative;
+    z-index: 2;
+    background: white;
+    border-radius: 32px;
+    padding: 52px 44px 44px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 70px rgba(255,130,170,0.18);
+    animation: popIn 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.7) translateY(30px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .bear {
+    font-size: 5rem;
+    display: block;
+    animation: wiggle 2s ease-in-out infinite;
+    margin-bottom: 6px;
+  }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(-6deg); }
+    50%      { transform: rotate(6deg); }
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2rem;
+    color: #ff6b9d;
+    margin-bottom: 12px;
+  }
+
+  .sub {
+    font-size: 0.95rem;
+    color: #c0748e;
+    line-height: 1.8;
+    font-weight: 400;
+    margin-bottom: 28px;
+  }
+
+  /* reasons list */
+  .reasons {
+    background: #fff5f8;
+    border-radius: 20px;
+    padding: 20px 22px;
+    text-align: left;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .reason {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #a0556e;
+    font-weight: 600;
+  }
+  .reason span { font-size: 1.1rem; }
+
+  /* promise */
+  .promise {
+    font-size: 0.92rem;
+    color: #e07a9a;
+    font-weight: 700;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  /* buttons */
+  .btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  .btn-yes {
+    flex: 1;
+    padding: 14px;
+    background: linear-gradient(135deg, #ff8fb1, #ff6b9d);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 24px rgba(255,107,157,0.35);
+  }
+  .btn-yes:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 32px rgba(255,107,157,0.45);
+  }
+  .btn-no {
+    padding: 14px 20px;
+    background: #fff0f5;
+    color: #e07a9a;
+    border: 2px solid #ffc2d6;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  /* forgiven screen */
+  .forgiven {
+    display: none;
+  }
+  .forgiven .big-emoji {
+    font-size: 5rem;
+    animation: bounce 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    display: block;
+    margin-bottom: 10px;
+  }
+  @keyframes bounce {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
+  }
+  .forgiven h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+    color: #ff6b9d;
+    margin-bottom: 12px;
+  }
+  .forgiven p {
+    font-size: 0.92rem;
+    color: #c0748e;
+    line-height: 1.8;
+  }
+  .hearts-burst {
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    margin-top: 18px;
+    animation: pulse 1s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to   { transform: scale(1.12); }
+  }
+</style>
+</head>
+<body>
+
+<div class="floaties" id="floaties"></div>
+
+<div class="card" id="sorryCard">
+  <span class="bear">🧸</span>
+  <h1>i'm sooo sorry</h1>
+  <p class="sub">
+    i know i messed up and i feel really bad about it.<br>
+    you deserve so much better than that 🥺
+  </p>
+
+  <div class="reasons">
+    <div class="reason"><span>💔</span> i genuinely didn't mean to hurt you</div>
+    <div class="reason"><span>😔</span> i've been thinking about it nonstop</div>
+    <div class="reason"><span>🌸</span> you mean everything to me</div>
+    <div class="reason"><span>✨</span> i'll do better, i promise</div>
+  </div>
+
+  <p class="promise">
+    so... can you forgive me? 🥹<br>
+    i brought imaginary cookies 🍪
+  </p>
+
+  <div class="btns">
+    <button class="btn-yes" onclick="forgiven()">yes i forgive you 💕</button>
+    <button class="btn-no" id="noBtn" onmouseover="runAway(this)" ontouchstart="runAway(this)">no 😤</button>
+  </div>
+</div>
+
+<!-- Forgiven state -->
+<div class="card forgiven" id="forgivenCard">
+  <span class="big-emoji">🥳</span>
+  <h2>yay!!! 💗</h2>
+  <p>
+    i knew you were the sweetest person ever.<br>
+    i promise to be more careful<br>and never make you feel that way again 🤍
+  </p>
+  <div class="hearts-burst">💗 💓 💕 💗 💓</div>
+</div>
+
+<script>
+  // Floating emojis
+  const ems = ['🌸','💕','✨','🍓','🌷','💖','🎀','🫧','🍬','💫'];
+  const fc = document.getElementById('floaties');
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('div');
+    d.className = 'floatie';
+    d.textContent = ems[Math.floor(Math.random() * ems.length)];
+    d.style.left = (Math.random() * 100) + 'vw';
+    d.style.fontSize = (1 + Math.random()) + 'rem';
+    const dur = 8 + Math.random() * 10;
+    d.style.animationDuration = dur + 's';
+    d.style.animationDelay = -(Math.random() * dur) + 's';
+    fc.appendChild(d);
+  }
+
+  // No button runs away
+  function runAway(btn) {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const x = Math.random() * (vw - 80);
+    const y = Math.random() * (vh - 50);
+    btn.style.position = 'fixed';
+    btn.style.left = x + 'px';
+    btn.style.top  = y + 'px';
+    btn.style.transition = 'left 0.25s, top 0.25s';
+  }
+
+  // Forgiven
+  function forgiven() {
+    document.getElementById('sorryCard').style.display = 'none';
+    const fc = document.getElementById('forgivenCard');
+    fc.style.display = 'block';
+    // confetti burst
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        const p = document.createElement('div');
+        p.style.cssText = `
+          position:fixed; font-size:${1+Math.random()}rem;
+          left:${Math.random()*100}vw; top:${Math.random()*100}vh;
+          pointer-events:none; z-index:10;
+          animation: floatUp ${3+Math.random()*3}s linear forwards;
+          opacity:0.9;
+        `;
+        p.textContent = ['💖','💕','✨','🎉','🌸'][Math.floor(Math.random()*5)];
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 6000);
+      }, i * 60);
+    }
+  }
+</script>
+</body>
+</html>
